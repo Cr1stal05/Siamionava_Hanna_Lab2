@@ -1,9 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36414.22 d17.14
+VisualStudioVersion = 17.14.36414.22
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab2_Siamionava_Hanna", "Lab2_Siamionava_Hanna\Lab2_Siamionava_Hanna.csproj", "{ED06493B-BD99-4791-8ADB-8430E5223DE5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EhuTests.NUnit", "EhuTests.NUnit\EhuTests.NUnit.csproj", "{DF0D063A-7A8C-42D5-8758-C559DA5D74E6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EhuTests.XUnit", "EhuTests.XUnit\EhuTests.XUnit.csproj", "{F3475DBE-0DD4-40D7-AA32-A7FE06D3D8AE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +19,14 @@ Global
 		{ED06493B-BD99-4791-8ADB-8430E5223DE5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ED06493B-BD99-4791-8ADB-8430E5223DE5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ED06493B-BD99-4791-8ADB-8430E5223DE5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF0D063A-7A8C-42D5-8758-C559DA5D74E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF0D063A-7A8C-42D5-8758-C559DA5D74E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF0D063A-7A8C-42D5-8758-C559DA5D74E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF0D063A-7A8C-42D5-8758-C559DA5D74E6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F3475DBE-0DD4-40D7-AA32-A7FE06D3D8AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F3475DBE-0DD4-40D7-AA32-A7FE06D3D8AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F3475DBE-0DD4-40D7-AA32-A7FE06D3D8AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F3475DBE-0DD4-40D7-AA32-A7FE06D3D8AE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
