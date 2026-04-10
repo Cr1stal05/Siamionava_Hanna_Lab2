@@ -5,48 +5,40 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Playwright;
 using Xunit;
+using Patterns.Core;
+using Patterns.Pages;
 
 namespace EhuTests.XUnit
 {
+    [Collection("Playwright collection")]
     public class EhuTests : IAsyncLifetime
     {
-        private IPlaywright _playwright = null!;
-        private IBrowser _browser = null!;
-        private IPage _page = null!;
+        private IPage _page;
+        private HomePage _homePage;
+        private AboutPage _aboutPage;
+        private ContactPage _contactPage;
+        private SearchResultsPage _searchResultsPage;
 
         public async Task InitializeAsync()
         {
-            _playwright = await Playwright.CreateAsync();
-            _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
-            {
-                Headless = false,
-                SlowMo = 100,
-                Args = new[] { "--disable-blink-features=AutomationControlled" }
-            });
-
-            var context = await _browser.NewContextAsync(new BrowserNewContextOptions
-            {
-                UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-            });
-            _page = await context.NewPageAsync();
-            _page.SetDefaultNavigationTimeout(30000);
+            _page = await PlaywrightSingleton.Instance.NewPageAsync();
+            _homePage = PageFactory.GetPage<HomePage>(_page);
+            _aboutPage = PageFactory.GetPage<AboutPage>(_page);
+            _contactPage = PageFactory.GetPage<ContactPage>(_page);
+            _searchResultsPage = PageFactory.GetPage<SearchResultsPage>(_page);
         }
 
-        public async Task DisposeAsync()
-        {
-            await _browser.CloseAsync();
-            _playwright.Dispose();
-        }
+        public async Task DisposeAsync() => await _page.CloseAsync();
 
         [Fact, Trait("Category", "Smoke")]
         public async Task VerifyAboutEhuPageNavigation()
         {
-            await _page.GotoAsync("https://en.ehu.lt/");
-            await _page.GetByRole(AriaRole.Link, new() { Name = "About" }).ClickAsync();
-            await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-            await _page.WaitForSelectorAsync("h1", new() { State = WaitForSelectorState.Visible, Timeout = 10000 });
+            await _homePage.GotoAsync("https://en.ehu.lt/");
+            await _homePage.ClickAboutAsync();
+            await _aboutPage.WaitForNetworkIdleAsync();
+            await _aboutPage.WaitForTitleVisibleAsync();
 
-            Assert.Equal("https://en.ehuniversity.lt/about/", _page.Url);
+            Assert.Equal("https://en.ehuniversity.lt/about/", await _aboutPage.GetUrlAsync());
         }
 
         [Theory, Trait("Category", "Search")]
@@ -55,69 +47,45 @@ namespace EhuTests.XUnit
         [InlineData("scholarship")]
         public async Task SearchTest(string searchQuery)
         {
-            await _page.GotoAsync("https://en.ehu.lt/");
-            await _page.ClickAsync(".header-search");
+            await _homePage.GotoAsync("https://en.ehu.lt/");
+            await _homePage.OpenSearchAsync();
+            await _homePage.SearchAsync(searchQuery);
+            await _searchResultsPage.WaitForNetworkIdleAsync();
 
-            var searchInput = _page.Locator("input[name='s']");
-            await searchInput.WaitForAsync(new() { State = WaitForSelectorState.Visible });
-            await searchInput.FillAsync(searchQuery);
-            await searchInput.PressAsync("Enter");
-
-            string expectedUrlPart = $"/?s={searchQuery.Replace(" ", "+")}";
-            await _page.WaitForURLAsync(url => url.Contains(expectedUrlPart), new() { Timeout = 10000 });
-            await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-
-            Assert.Contains(expectedUrlPart, _page.Url);
-
-            var links = await _page.Locator("a").AllAsync();
-            bool hasRelevantLink = false;
-            foreach (var link in links)
-            {
-                var text = await link.TextContentAsync();
-                if (text != null && text.Contains(searchQuery.Split(' ')[0], StringComparison.OrdinalIgnoreCase))
-                {
-                    hasRelevantLink = true;
-                    break;
-                }
-            }
-            Assert.True(hasRelevantLink, $"No links with '{searchQuery}' found.");
+            Assert.True(await _searchResultsPage.UrlContainsQueryAsync(searchQuery));
+            var firstWord = searchQuery.Split(' ')[0];
+            Assert.True(await _searchResultsPage.HasAnyLinkContainingTextAsync(firstWord));
         }
 
         [Fact, Trait("Category", "Smoke")]
         public async Task VerifyLanguageSwitchToLithuanian()
         {
-            await _page.GotoAsync("https://en.ehu.lt/");
-            await _page.Locator(".language-switcher a:has-text('en')").ClickAsync();
+            await _homePage.GotoAsync("https://en.ehu.lt/");
+            await _homePage.SwitchLanguageToLithuanianAsync();
+            await _homePage.WaitForNetworkIdleAsync();
 
-            var ltLink = _page.Locator(".language-switcher a:has-text('lt')");
-            await ltLink.WaitForAsync(new() { State = WaitForSelectorState.Visible });
-            await ltLink.ClickAsync();
-
-            await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-
-            Assert.StartsWith("https://lt.ehuniversity.lt/", _page.Url);
+            Assert.StartsWith("https://lt.ehuniversity.lt/", await _homePage.GetUrlAsync());
         }
 
         [Fact, Trait("Category", "Regression")]
         public async Task VerifyContactInformationDisplayed()
         {
-            await _page.GotoAsync("https://en.ehu.lt/contact/");
+            await _contactPage.GotoAsync("https://en.ehu.lt/contact/");
+            await _contactPage.WaitForNetworkIdleAsync();
 
+            var pageText = await _contactPage.GetPageTextAsync();
             var expectedTexts = new[]
             {
-            "franciskscarynacr@gmail.com",
-            "+370 68 771365",
-            "+375 29 5781488",
-            "Facebook",
-            "Telegram",
-            "VK"
-        };
+                "franciskscarynacr@gmail.com",
+                "+370 68 771365",
+                "+375 29 5781488",
+                "Facebook",
+                "Telegram",
+                "VK"
+            };
 
-            var pageText = await _page.TextContentAsync("body");
             foreach (var expected in expectedTexts)
-            {
                 Assert.Contains(expected, pageText);
-            }
         }
     }
 }

@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EhuTests.NUnit", "EhuTests.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EhuTests.XUnit", "EhuTests.XUnit\EhuTests.XUnit.csproj", "{F3475DBE-0DD4-40D7-AA32-A7FE06D3D8AE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patterns", "EhuAutomation\Patterns.csproj", "{6FB52F05-DD84-459B-AEFA-58FC9735040D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{F3475DBE-0DD4-40D7-AA32-A7FE06D3D8AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F3475DBE-0DD4-40D7-AA32-A7FE06D3D8AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F3475DBE-0DD4-40D7-AA32-A7FE06D3D8AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6FB52F05-DD84-459B-AEFA-58FC9735040D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FB52F05-DD84-459B-AEFA-58FC9735040D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6FB52F05-DD84-459B-AEFA-58FC9735040D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6FB52F05-DD84-459B-AEFA-58FC9735040D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
